@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёт по заказу дизайна сайта</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.6;
+            font-size: 11pt;
+        }
+
+        .header {
+            border-bottom: 3px solid #7c3aed;
+            padding-bottom: 16px;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            margin: 0 0 6px 0;
+            font-size: 22pt;
+            color: #5b21b6;
+        }
+
+        .header .meta {
+            color: #64748b;
+            font-size: 10pt;
+        }
+
+        .client-badge {
+            display: inline-block;
+            background: #f5f3ff;
+            color: #6d28d9;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .section {
+            margin-bottom: 22px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            font-size: 11pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #475569;
+            margin-bottom: 8px;
+            border-left: 4px solid #7c3aed;
+            padding-left: 10px;
+        }
+
+        .section-content {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .deadlines {
+            background: #f0f9ff;
+            border-color: #7dd3fc;
+        }
+
+        .prompt-box {
+            background: #fff7ed;
+            border-color: #fdba74;
+            font-size: 10pt;
+            font-style: italic;
+        }
+
+        .mockup-image {
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #ffffff;
+        }
+
+        .footer {
+            margin-top: 36px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 9pt;
+            color: #94a3b8;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Отчёт по заказу дизайна сайта</h1>
+        <div class="meta">Сформирован: {{ generated_at }}</div>
+        <div class="client-badge">{{ report.client_name }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Описание проекта</div>
+        <div class="section-content">{{ report.project_summary }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Целевая аудитория</div>
+        <div class="section-content">{{ report.target_audience }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Стиль и визуальные предпочтения</div>
+        <div class="section-content">{{ report.design_style }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Цветовая палитра</div>
+        <div class="section-content">{{ report.color_preferences }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Ключевые страницы и блоки</div>
+        <div class="section-content">{{ report.key_pages_sections }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Желаемые сроки и стоимость</div>
+        <div class="section-content deadlines">{{ report.deadlines_and_cost }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Дополнительные требования</div>
+        <div class="section-content">{{ report.additional_requirements }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Промпт для генерации макета</div>
+        <div class="section-content prompt-box">{{ report.image_prompt_display }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Пример дизайна (сгенерированный макет)</div>
+        <img class="mockup-image" src="{{ image_uri }}" alt="Макет дизайна сайта">
+    </div>
+
+    <div class="footer">
+        AI Client Report Generator — Design Order
+    </div>
+</body>
+</html>

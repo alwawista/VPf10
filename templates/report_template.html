@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёт по диалогу с клиентом</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.6;
+            font-size: 11pt;
+        }
+
+        .header {
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 16px;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            margin: 0 0 6px 0;
+            font-size: 22pt;
+            color: #1e3a8a;
+        }
+
+        .header .meta {
+            color: #64748b;
+            font-size: 10pt;
+        }
+
+        .client-badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .section {
+            margin-bottom: 22px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            font-size: 11pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #475569;
+            margin-bottom: 8px;
+            border-left: 4px solid #2563eb;
+            padding-left: 10px;
+        }
+
+        .section-content {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .mood {
+            background: #fef3c7;
+            border-color: #fcd34d;
+        }
+
+        .deadlines {
+            background: #f0f9ff;
+            border-color: #7dd3fc;
+        }
+
+        .requirements {
+            background: #faf5ff;
+            border-color: #d8b4fe;
+        }
+
+        .steps {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+        }
+
+        .footer {
+            margin-top: 36px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 9pt;
+            color: #94a3b8;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Отчёт по диалогу с клиентом</h1>
+        <div class="meta">Сформирован: {{ generated_at }}</div>
+        <div class="client-badge">{{ report.client_name }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Тема обращения</div>
+        <div class="section-content">{{ report.topic }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Основной запрос</div>
+        <div class="section-content">{{ report.main_request }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Желаемые сроки и стоимость</div>
+        <div class="section-content deadlines">{{ report.deadlines_and_cost }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Требования к продукту</div>
+        <div class="section-content requirements">{{ report.product_requirements }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Настроение клиента</div>
+        <div class="section-content mood">{{ report.mood }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Следующие шаги</div>
+        <div class="section-content steps">{{ report.next_steps }}</div>
+    </div>
+
+    <div class="footer">
+        AI Client Report Generator
+    </div>
+</body>
+</html>
